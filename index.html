@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recicla TI - UNIP Sustentável</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Principal -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <h1>Recicla <span>TI</span></h1>
+                <p>UNIP Sustentável &bull; Atividade de Extensão</p>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('ecopontos')">Mapeamento de Ecopontos</button>
+                <button class="nav-btn" onclick="switchTab('sobre')">Sobre o Projeto & UNIP</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <div class="hero">
+        <h2>Tecnologia e Sustentabilidade na Comunidade</h2>
+        <p>Promovendo a conscientização e o descarte correto de resíduos eletroeletrônicos no Alto Tietê e Região.</p>
+    </div>
+
+    <main class="container">
+        
+        <!-- ABA 1: ECOPONTOS -->
+        <section id="tab-ecopontos" class="tab-content active">
+            <div class="card search-section animate-fade">
+                <h2>🔎 Encontre o Ponto de Coleta Mais Próximo</h2>
+                <p>Digite o nome da sua cidade ou o tipo de material (ex: pilhas, celulares) para filtrar os 30 pontos cadastrados em tempo real.</p>
+                <input type="text" id="searchInput" placeholder="Buscar por cidade, endereço ou resíduo...">
+            </div>
+
+            <div class="card table-container animate-fade">
+                <table id="ecopontosTable">
+                    <thead>
+                        <tr>
+                            <th>Local / Estabelecimento</th>
+                            <th>Endereço / Cidade</th>
+                            <th>O que recebe?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- MOGI DAS CRUZES -->
+                        <tr class="searchable"><td><strong>Ecoponto Jardim Armênia</strong></td><td>Rua Júlio Perotti, 353 - Jardim Armênia, Mogi das Cruzes</td><td><span class="badge green">Celulares</span> <span class="badge blue">Pilhas</span> <span class="badge yellow">Computadores</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Parque Olímpico</strong></td><td>Av. Pref. Maurílio de Souza Leite Filho, s/nº - Mogi das Cruzes</td><td><span class="badge green">Eletrônicos</span> <span class="badge blue">Baterias</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Jundiapeba</strong></td><td>Rua Manoel Fernandes, 44 - Jundiapeba, Mogi das Cruzes</td><td><span class="badge yellow">Periféricos</span> <span class="badge green">Celulares</span> <span class="badge blue">Cabos</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Cezar de Souza</strong></td><td>Av. Capitão Arcilio Rizzi, 30 - Mogi das Cruzes</td><td><span class="badge yellow">Hardware de TI</span> <span class="badge green">Monitores</span></td></tr>
+                        <!-- SUZANO -->
+                        <tr class="searchable"><td><strong>Ecoponto Parque Maria Helena</strong></td><td>Rua Antônio Francisco dos Santos, 186 - Suzano</td><td><span class="badge blue">Pilhas</span> <span class="badge blue">Baterias</span> <span class="badge green">Eletrônicos</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Jardim Dona Benta</strong></td><td>Estrada Takashi Kobata, 183 - Suzano</td><td><span class="badge green">Eletrodomésticos</span> <span class="badge blue">Fios e Carregadores</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Boa Vista</strong></td><td>Rua Vitor Miguelino, 553 - Suzano</td><td><span class="badge green">Aparelhos de Som</span> <span class="badge yellow">Computadores</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Marginal do Una</strong></td><td>Av. Gov. Mário Covas - Vila Amorim, Suzano</td><td><span class="badge yellow">Placas de Circuito</span> <span class="badge blue">Baterias</span></td></tr>
+                        <tr class="searchable"><td><strong>Ponto Verde Imperador</strong></td><td>Av. Sen. Roberto Símonsen, 364 - Suzano</td><td><span class="badge green">Monitores</span> <span class="badge yellow">Periféricos de TI</span></td></tr>
+                        <!-- FERRAZ -->
+                        <tr class="searchable"><td><strong>Ecoponto Tancredo Neves</strong></td><td>Av. Pres. Tancredo de Almeida Neves, 2823 - Ferraz de Vasconcelos</td><td><span class="badge green">Eletroeletrônicos</span> <span class="badge yellow">Informática</span></td></tr>
+                        <tr class="searchable"><td><strong>Posto Voluntário Centro Ferraz</strong></td><td>Rua Rui Barbosa, 120 - Centro, Ferraz de Vasconcelos</td><td><span class="badge blue">Apenas Pilhas e Baterias</span></td></tr>
+                        <!-- ITAQUÁ -->
+                        <tr class="searchable"><td><strong>Ecoponto Jardim Josely</strong></td><td>Rua Mário Reis, s/n - Itaquaquaquecetuba</td><td><span class="badge green">Televisores</span> <span class="badge yellow">Notebooks</span> <span class="badge blue">Cabos</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Marengo</strong></td><td>Av. Gonçalves Dias, 400 - Itaquaquaquecetuba</td><td><span class="badge green">Equipamentos Eletrônicos</span></td></tr>
+                        <!-- ARUJÁ & GUARAREMA -->
+                        <tr class="searchable"><td><strong>Ponto Verde Arujá Centro</strong></td><td>Av. João Manoel, 600 - Centro, Arujá</td><td><span class="badge blue">Pilhas</span> <span class="badge green">Pequenos Eletrônicos</span></td></tr>
+                        <tr class="searchable"><td><strong>Ecoponto Municipal de Guararema</strong></td><td>Rua Dr. Silva Pinto, 180 - Centro, Guararema</td><td><span class="badge green">Eletroeletrônicos</span> <span class="badge blue">Baterias</span></td></tr>
+                        <!-- JACAREÍ -->
+                        <tr class="searchable"><td><strong>LEV Jardim Santa Maria</strong></td><td>Av. Malek Assad, 725 - Jacareí</td><td><span class="badge green">Celulares</span> <span class="badge blue">Carregadores</span> <span class="badge yellow">Mouses</span></td></tr>
+                        <tr class="searchable"><td><strong>LEV Jardim Flórida</strong></td><td>Av. Pensilvânia, 793 - Jacareí</td><td><span class="badge green">Eletrodomésticos</span> <span class="badge green">Monitores</span></td></tr>
+                        <tr class="searchable"><td><strong>LEV Altos de Santana II</strong></td><td>Av. Gilda Parente Greco, 95 - Jacareí</td><td><span class="badge blue">Pilhas</span> <span class="badge yellow">Placas Eletrônicas</span></td></tr>
+                        <tr class="searchable"><td><strong>LEV Jardim do Vale</strong></td><td>Av. Lafayete Benedito Briant, 263 - Jacareí</td><td><span class="badge yellow">Notebooks</span> <span class="badge green">Tablets</span> <span class="badge blue">Cabos</span></td></tr>
+                        <tr class="searchable"><td><strong>LEV Parque Meia Lua</strong></td><td>Av. José Maria Salgado, 101 - Jacareí</td><td><span class="badge green">Equipamentos de Áudio e Vídeo</span></td></tr>
+                        <tr class="searchable"><td><strong>LEV Jardim Paraíso</strong></td><td>Rua Guilherme Flessatti, 100 - Jacareí</td><td><span class="badge blue">Baterias de Lítio</span> <span class="badge green">Celulares</span></td></tr>
+                        <!-- SÃO JOSÉ DOS CAMPOS -->
+                        <tr class="searchable"><td><strong>PEV Jardim Satélite</strong></td><td>Rua Estrela Dalva, 135 - São José dos Campos</td><td><span class="badge yellow">Informática</span> <span class="badge yellow">Impressoras</span> <span class="badge blue">Pilhas</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV Altos de Santana</strong></td><td>Av. Alto do Rio Doce, 1075 - São José dos Campos</td><td><span class="badge green">Monitores</span> <span class="badge green">TVs</span> <span class="badge yellow">Desktops</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV 31 de Março</strong></td><td>Rua Guidoval, 100 - São José dos Campos</td><td><span class="badge blue">Fones</span> <span class="badge blue">Carregadores</span> <span class="badge yellow">Teclados</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV Urbanova</strong></td><td>Av. Shishima Hifumi, s/n - Urbanova, São José dos Campos</td><td><span class="badge blue">Baterias</span> <span class="badge yellow">Equipamentos de Redes</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV Novo Horizonte</strong></td><td>Rua dos Engenheiros, 200 - São José dos Campos</td><td><span class="badge green">Eletroeletrônicos em Geral</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV Galo Branco</strong></td><td>Av. Neuza Luísa Alves, 45 - São José dos Campos</td><td><span class="badge yellow">Notebooks</span> <span class="badge green">Celulares Velhos</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV Campo dos Alemães</strong></td><td>Rua Walter Dellú, 120 - São José dos Campos</td><td><span class="badge blue">Pilhas</span> <span class="badge blue">Baterias Portáteis</span></td></tr>
+                        <tr class="searchable"><td><strong>Cooperativa Recicla SJC</strong></td><td>Rua Miracema, 274 - Chácaras Reunidas, São José dos Campos</td><td><span class="badge green">Resíduos Eletroeletrônicos Totais</span></td></tr>
+                        <tr class="searchable"><td><strong>PEV Interlagos</strong></td><td>Rua Ubatuba, 150 - São José dos Campos</td><td><span class="badge blue">Fios</span> <span class="badge blue">Cabos</span> <span class="badge yellow">Hardware variado</span></td></tr>
+                    </tbody>
+                </table>
+                <div id="noResults" style="display: none; text-align: center; padding: 20px; color: #777;">
+                    Nenhum ecoponto encontrado para a sua busca.
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 2: SOBRE O PROJETO / UNIP -->
+        <section id="tab-sobre" class="tab-content">
+            <div class="card about-section animate-fade">
+                <h2>O Programa UNIP Sustentável</h2>
+                <p>A Universidade Paulista (UNIP) fomenta o desenvolvimento social, tecnológico e ambiental através de suas Atividades Práticas de Extensão Obrigatórias. Este portal web foi idealizado e construído integralmente por estudantes da área de <strong>Tecnologia da Informação</strong>.</p>
+                
+                <div class="about-grid">
+                    <div class="about-item">
+                        <h3>🌱 Objetivo Ambiental</h3>
+                        <p>Mitigar o impacto do lixo eletrônico (E-waste) nas comunidades, alertando sobre a presença de metais pesados tóxicos e estimulando a economia circular.</p>
+                    </div>
+                    <div class="about-item">
+                        <h3>💻 O Papel da TI</h3>
+                        <p>Utilizar o desenvolvimento de softwares, banco de dados e canais digitais como ferramentas ativas de utilidade pública e distribuição de informação confiável.</p>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <h4>Metodologia de Aplicação</h4>
+                    <p>O projeto seguiu rigorosamente as diretrizes da instituição, englobando a criação de <strong>Cartilhas Educativas Digitais</strong> estruturadas para moradores da comunidade, realização de pesquisas amostrais de hábitos domésticos com a vizinhança e o desenvolvimento deste **Serviço Informacional Web**.</p>
+                </div>
+            </div>
+                        <!-- Botões de Compartilhamento Multiplataforma -->
+            <div class="card share-section animate-fade">
+                <h3>📢 Compartilhe este Portal na Comunidade</h3>
+                <p>Ajude seus vizinhos e familiares a encontrarem pontos de descarte correto. Compartilhe o link nas redes:</p>
+                <div class="share-buttons">
+                    <button class="share-btn whatsapp" onclick="sharePlatform('whatsapp')">WhatsApp</button>
+                    <button class="share-btn telegram" onclick="sharePlatform('telegram')">Telegram</button>
+                    <button class="share-btn facebook" onclick="sharePlatform('facebook')">Facebook</button>
+                    <button class="share-btn copy" onclick="copyLink()">Copiar Link</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portal de Extensão UNIP Sustentável | Cursos de Tecnologia da Informação</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
